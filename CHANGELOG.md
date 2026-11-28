@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-11-28
+
+### Added
+
+- **Dependabot Automation (`.github/dependabot.yml`, `.github/workflows/ci.yml`)**:
+  - Enabled weekly Dependabot updates for Cargo (`rust-dependencies` group with `parking_lot >= 0.13.0` ignored to preserve MSRV `1.89`), GitHub Actions (`github-actions` group), and Docker.
+  - Exempted `dependabot[bot]` PRs from `version-bump-check` in CI so automated dependency PRs validate cleanly against all Rust lint, test, coverage, and security gates.
+
 ## [0.4.0] - 2026-11-27
 
 ### Added
