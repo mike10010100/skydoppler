@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.2] - 2026-11-28
+
+### Changed
+
+- **Upgraded `skybase` (`0.1.12` -> `0.1.13`) & Transitive `skyauth` (`0.3.13` -> `0.3.14`) (`Cargo.toml`, `Cargo.lock`)**:
+  - Picks up the 2 MiB streaming response body cap (`MAX_APPVIEW_BODY_BYTES`) on `skybase::appview::AppViewClient::get` used by the AppView enricher, `PdsRepoClient` SSRF/timeout hardening, and `skyauth 0.3.14` (`SealedBox` `ZeroizeOnDrop` and `tokio`/`url` minimum security floors).
+
 ## [0.4.1] - 2026-11-28
 
 ### Added
