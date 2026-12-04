@@ -181,11 +181,18 @@ async fn dashboard_health_metrics_weather_redaction_operator_auth_and_dismiss() 
             .unwrap(),
         "nosniff"
     );
-    assert!(root_resp.headers().contains_key("content-security-policy"));
+    let csp = root_resp
+        .headers()
+        .get("content-security-policy")
+        .unwrap()
+        .to_str()
+        .unwrap();
+    assert!(csp.contains("img-src 'self' data:"));
     let html_bytes = axum::body::to_bytes(root_resp.into_body(), 1024 * 1024)
         .await
         .unwrap();
     let html = String::from_utf8(html_bytes.to_vec()).unwrap();
+    assert!(html.contains(r#"<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,"#));
     assert!(html.contains("doppler-canvas"));
     assert!(html.contains("escapeHtml"));
     assert!(html.contains("Protected Small Account"));
