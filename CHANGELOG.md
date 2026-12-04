@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.3] - 2026-12-04
+
+### Added
+
+- **Browser Tab SVG Favicon (`assets/dashboard.html`, `tests/web_tests.rs`)**:
+  - Added an inline SVG `data:image/svg+xml` browser tab favicon (dark-slate Atmosphere Suite tile with concentric cyan Doppler radar rings, sweep beam, and storm-cell blip) to the SkyDoppler web dashboard and verified both the `<link rel="icon">` markup and `img-src 'self' data:` CSP allowance in `web_tests`.
+
 ## [0.4.2] - 2026-11-28
 
 ### Changed
