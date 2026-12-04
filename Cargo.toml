@@ -44,7 +44,7 @@ skybase = { version = "0.1.13", default-features = false }
 
 # HTTP Web Framework & Async Streams
 axum = { version = "0.8", optional = true, default-features = false, features = ["json", "query", "tokio", "macros", "http1"] }
-tower-http = { version = "0.6", optional = true, default-features = false, features = ["cors", "trace"] }
+tower-http = { version = "0.7", optional = true, default-features = false, features = ["cors", "trace"] }
 futures-util = { version = "0.3", optional = true, features = ["sink"] }
 
 # Concurrency & Async Runtime
@@ -54,7 +54,7 @@ async-trait = "0.1"
 parking_lot = "0.12"
 
 # Embedded Database & Persistence
-rusqlite = { version = "0.41", optional = true, features = ["bundled"] }
+rusqlite = { version = "0.43", optional = true, features = ["bundled"] }
 
 # Serialization & JSON
 serde = { version = "1.0", features = ["derive"] }
