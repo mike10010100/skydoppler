@@ -146,6 +146,8 @@ jobs:
           tool: cargo-nextest,cargo-mutants
 
       - name: 7. Mutation Testing Smoke Test (cargo-mutants)
+        env:
+          NEXTEST_PROFILE: mutants
         run: cargo mutants --in-place --shard ${{ matrix.shard }}/4 --sharding round-robin --cargo-arg --no-default-features --cargo-arg --lib --file src/time.rs --file src/math.rs --file src/redact.rs
 
   quality-gate:

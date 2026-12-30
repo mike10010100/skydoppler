@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.5] - 2026-12-29
+
+### Changed
+
+- **Nextest Configuration & Mutation Profile**:
+  - Added `.config/nextest.toml` with `default` (`retries = 2`, `fail-fast = true`) and `mutants` (`retries = 0`, `fail-fast = true`) profiles.
+  - Configured the CI `mutants-smoke` job to run with `NEXTEST_PROFILE=mutants` so killed mutants fail fast without wasted retries.
+- **Dependency Updates**:
+  - Includes updated Rust dependencies (`tokio 1.54.2`, `rusqlite 0.44.0`, `serde 1.0.230`, `tracing 0.1.45`, `tracing-subscriber 0.3.24`) from `main`.
+
 ## [0.4.4] - 2026-12-10
 
 ### Changed
